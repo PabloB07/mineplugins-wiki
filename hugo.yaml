@@ -1,0 +1,15 @@
+baseURL: "https://mineplugins.github.io/wiki/"
+languageCode: "en-us"
+title: "MinePlugins Documentation"
+theme: []
+
+defaultContentLanguage: en
+
+params:
+  description: "MinePlugins License System Documentation"
+  author: "MinePlugins"
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

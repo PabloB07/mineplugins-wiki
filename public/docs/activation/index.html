@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Activation Management - My New Hugo Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        emerald: {
+                            400: '#10b981',
+                            500: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #09090b; 
+            color: #fafafa; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        pre { background: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { background: #111; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #27272a; padding: 10px; text-align: left; }
+        th { background: #111; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    
+    <header class="border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
+                ⛏️ MinePlugins
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/docs/installation/" class="text-zinc-400 hover:text-white transition">Installation</a>
+                <a href="/docs/configuration/" class="text-zinc-400 hover:text-white transition">Configuration</a>
+                <a href="/docs/validation/" class="text-zinc-400 hover:text-white transition">Validation</a>
+                <a href="/docs/plugin-integration/" class="text-zinc-400 hover:text-white transition">Integration</a>
+                <a href="/docs/api/" class="text-zinc-400 hover:text-white transition">API</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <main class="flex-1">
+        <div class="max-w-4xl mx-auto px-6 py-12">
+            <a href="/" class="text-emerald-400 hover:text-emerald-300 transition mb-6 inline-block">← Back to Home</a>
+            <h1 id="activation-management">Activation Management</h1>
+<p>Manage which servers can use your license from the panel dashboard.</p>
+<h2 id="what-is-an-activation">What is an Activation?</h2>
+<p>An activation links a license to a specific server. Each license has a <code>maxActivations</code> limit.</p>
+<h2 id="view-activations">View Activations</h2>
+<ol>
+<li>Login to the panel</li>
+<li>Go to <strong>Licenses</strong></li>
+<li>Select your license</li>
+<li>View <strong>Activations</strong> tab</li>
+</ol>
+<p>Shows:</p>
+<ul>
+<li>Server ID</li>
+<li>Server IP</li>
+<li>Server name</li>
+<li>Minecraft version</li>
+<li>First/Last seen</li>
+<li>Validation count</li>
+<li>Active status</li>
+</ul>
+<h2 id="deactivate-server">Deactivate Server</h2>
+<ol>
+<li>Go to license activations</li>
+<li>Find the server</li>
+<li>Click <strong>Deactivate</strong></li>
+</ol>
+<p>This marks the server as inactive and frees up an activation slot.</p>
+<h2 id="hardware-binding">Hardware Binding</h2>
+<p>When a server first validates, it becomes linked to that hardware.</p>
+<p>This prevents:</p>
+<ul>
+<li>Copying plugin to another server</li>
+<li>Using same license on multiple machines</li>
+</ul>
+<h3 id="moving-to-new-server">Moving to New Server</h3>
+<p>To move to a new server:</p>
+<ol>
+<li>Deactivate old server in panel</li>
+<li>Start new server - it will activate automatically</li>
+</ol>
+<h3 id="fixing-hardware_linked-error">Fixing HARDWARE_LINKED Error</h3>
+<p>If you see <code>HARDWARE_LINKED</code>:</p>
+<ol>
+<li>Go to panel → Licenses → Your license</li>
+<li>Find the existing activation</li>
+<li>Click <strong>Deactivate</strong></li>
+<li>Try on new server again</li>
+</ol>
+<h2 id="activation-limits">Activation Limits</h2>
+<table>
+<thead>
+<tr>
+<th>License Type</th>
+<th>maxActivations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single Server</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 Servers</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5 Servers</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="api">API</h2>
+<h3 id="deactivate">Deactivate</h3>
+<pre tabindex="0"><code>POST /api/licenses/{id}/deactivate
+</code></pre><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;serverId&#34;</span>: <span style="color:#e6db74">&#34;server-identifier&#34;</span>
+}
+</code></pre></div><h3 id="reactivate">Reactivate</h3>
+<pre tabindex="0"><code>POST /api/licenses/{id}/activate
+</code></pre><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;serverId&#34;</span>: <span style="color:#e6db74">&#34;server-identifier&#34;</span>
+}
+</code></pre></div>
+        </div>
+    </main>
+
+    
+    <footer class="border-t border-zinc-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500">
+            <p>© 2026 MinePlugins. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

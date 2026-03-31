@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Heartbeat - My New Hugo Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        emerald: {
+                            400: '#10b981',
+                            500: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #09090b; 
+            color: #fafafa; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        pre { background: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { background: #111; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #27272a; padding: 10px; text-align: left; }
+        th { background: #111; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    
+    <header class="border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
+                ⛏️ MinePlugins
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/docs/installation/" class="text-zinc-400 hover:text-white transition">Installation</a>
+                <a href="/docs/configuration/" class="text-zinc-400 hover:text-white transition">Configuration</a>
+                <a href="/docs/validation/" class="text-zinc-400 hover:text-white transition">Validation</a>
+                <a href="/docs/plugin-integration/" class="text-zinc-400 hover:text-white transition">Integration</a>
+                <a href="/docs/api/" class="text-zinc-400 hover:text-white transition">API</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <main class="flex-1">
+        <div class="max-w-4xl mx-auto px-6 py-12">
+            <a href="/" class="text-emerald-400 hover:text-emerald-300 transition mb-6 inline-block">← Back to Home</a>
+            <h1 id="heartbeat">Heartbeat</h1>
+<p>Send periodic heartbeats to keep your server activation active and track metrics.</p>
+<h2 id="overview">Overview</h2>
+<p>The heartbeat system provides:</p>
+<ul>
+<li>Keeps server activation active</li>
+<li>Updates server status in dashboard</li>
+<li>Tracks metrics (players, TPS, memory)</li>
+<li>Enables public server status display</li>
+</ul>
+<h2 id="endpoint">Endpoint</h2>
+<pre tabindex="0"><code>POST /api/heartbeat
+</code></pre><h2 id="headers">Headers</h2>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Required</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td>Yes</td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td><code>Authorization</code></td>
+<td>Yes</td>
+<td><code>Bearer API_TOKEN</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="request">Request</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;licenseKey&#34;</span>: <span style="color:#e6db74">&#34;MP-XXXX-XXXX-XXXX-XXXX&#34;</span>,
+  <span style="color:#f92672">&#34;serverId&#34;</span>: <span style="color:#e6db74">&#34;survival-1&#34;</span>,
+  <span style="color:#f92672">&#34;onlinePlayers&#34;</span>: <span style="color:#ae81ff">50</span>,
+  <span style="color:#f92672">&#34;maxPlayers&#34;</span>: <span style="color:#ae81ff">100</span>,
+  <span style="color:#f92672">&#34;tps&#34;</span>: <span style="color:#ae81ff">20.0</span>,
+  <span style="color:#f92672">&#34;memoryUsage&#34;</span>: <span style="color:#ae81ff">4096</span>,
+  <span style="color:#f92672">&#34;plugins&#34;</span>: [<span style="color:#e6db74">&#34;PluginA&#34;</span>, <span style="color:#e6db74">&#34;PluginB&#34;</span>],
+  <span style="color:#f92672">&#34;motd&#34;</span>: <span style="color:#e6db74">&#34;A Minecraft Server&#34;</span>,
+  <span style="color:#f92672">&#34;version&#34;</span>: <span style="color:#e6db74">&#34;1.0.0&#34;</span>,
+  <span style="color:#f92672">&#34;minecraftVersion&#34;</span>: <span style="color:#e6db74">&#34;1.21&#34;</span>
+}
+</code></pre></div><h2 id="response">Response</h2>
+<h3 id="success">Success</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">true</span>,
+  <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Heartbeat received successfully&#34;</span>,
+  <span style="color:#f92672">&#34;lastSeen&#34;</span>: <span style="color:#e6db74">&#34;2026-03-31T12:00:00.000Z&#34;</span>
+}
+</code></pre></div><h3 id="error">Error</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">false</span>,
+  <span style="color:#f92672">&#34;error&#34;</span>: <span style="color:#e6db74">&#34;NO_ACTIVATION&#34;</span>,
+  <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Server not activated. Please validate license first.&#34;</span>
+}
+</code></pre></div><h2 id="implementation">Implementation</h2>
+<h3 id="recommended-interval">Recommended Interval</h3>
+<p>Every <strong>5 minutes</strong> (300 seconds).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java">getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getScheduler</span><span style="color:#f92672">().</span><span style="color:#a6e22e">runTaskTimer</span><span style="color:#f92672">(</span><span style="color:#66d9ef">this</span><span style="color:#f92672">,</span> <span style="color:#f92672">()</span> <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">{</span>
+    sendHeartbeat<span style="color:#f92672">();</span>
+<span style="color:#f92672">},</span> 0L<span style="color:#f92672">,</span> 5 <span style="color:#f92672">*</span> 60 <span style="color:#f92672">*</span> 20L<span style="color:#f92672">);</span>
+</code></pre></div><h2 id="tracked-data">Tracked Data</h2>
+<p>The heartbeat tracks:</p>
+<ul>
+<li>Server uptime</li>
+<li>Player counts</li>
+<li>TPS</li>
+<li>Memory usage</li>
+<li>Installed plugins</li>
+<li>Last seen timestamp</li>
+</ul>
+<h2 id="rate-limit">Rate Limit</h2>
+<ul>
+<li>60 requests/minute per IP</li>
+<li>5 minutes interval stays well within limits</li>
+</ul>
+<h2 id="public-server-status">Public Server Status</h2>
+<ol>
+<li>Go to <strong>Admin</strong> → <strong>Servers</strong></li>
+<li>Add server IP/port</li>
+<li>Status displays on homepage</li>
+</ol>
+<p>Shows: name, IP, online/offline, players, MOTD, version</p>
+<h2 id="error-codes">Error Codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO_ACTIVATION</code></td>
+<td>404</td>
+<td>Server not activated</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>404</td>
+<td>License not found</td>
+</tr>
+</tbody>
+</table>
+
+        </div>
+    </main>
+
+    
+    <footer class="border-t border-zinc-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500">
+            <p>© 2026 MinePlugins. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

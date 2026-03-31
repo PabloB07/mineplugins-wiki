@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plugin Integration - My New Hugo Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        emerald: {
+                            400: '#10b981',
+                            500: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #09090b; 
+            color: #fafafa; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        pre { background: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { background: #111; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #27272a; padding: 10px; text-align: left; }
+        th { background: #111; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    
+    <header class="border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
+                ⛏️ MinePlugins
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/docs/installation/" class="text-zinc-400 hover:text-white transition">Installation</a>
+                <a href="/docs/configuration/" class="text-zinc-400 hover:text-white transition">Configuration</a>
+                <a href="/docs/validation/" class="text-zinc-400 hover:text-white transition">Validation</a>
+                <a href="/docs/plugin-integration/" class="text-zinc-400 hover:text-white transition">Integration</a>
+                <a href="/docs/api/" class="text-zinc-400 hover:text-white transition">API</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <main class="flex-1">
+        <div class="max-w-4xl mx-auto px-6 py-12">
+            <a href="/" class="text-emerald-400 hover:text-emerald-300 transition mb-6 inline-block">← Back to Home</a>
+            <h1 id="plugin-integration">Plugin Integration</h1>
+<p>Integrate MinePlugins License Check into your plugin for automatic license validation.</p>
+<h2 id="overview">Overview</h2>
+<p>MinePluginsLicenseCheck is a standalone plugin that:</p>
+<ul>
+<li>Validates license on server startup</li>
+<li>Registers a LicenseService for other plugins to use</li>
+</ul>
+<h2 id="using-with-minepluginslicensecheck">Using with MinePluginsLicenseCheck</h2>
+<p>If you&rsquo;re using a plugin that requires MinePluginsLicenseCheck:</p>
+<ol>
+<li>Install MinePluginsLicenseCheck in your plugins folder</li>
+<li>Configure the license key and API token</li>
+<li>Your plugin will be validated automatically</li>
+</ol>
+<h2 id="for-plugin-developers">For Plugin Developers</h2>
+<p>If you&rsquo;re creating a plugin and want to use MinePlugins:</p>
+<h3 id="option-1-use-existing-service-no-duplicate-validation">Option 1: Use Existing Service (No Duplicate Validation)</h3>
+<p>Use this ONLY if you need to validate a <strong>different license</strong> than the one configured in MinePluginsLicenseCheck, or to get license info.</p>
+<blockquote>
+<p>⚠️ <strong>Don&rsquo;t validate again</strong> if MinePluginsLicenseCheck already validates your license. Your plugin will work automatically!</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java"><span style="color:#f92672">import</span> com.mineplugins.license.api.LicenseService<span style="color:#f92672">;</span>
+<span style="color:#f92672">import</span> com.mineplugins.license.model.LicenseValidationResult<span style="color:#f92672">;</span>
+<span style="color:#f92672">import</span> java.util.Map<span style="color:#f92672">;</span>
+
+<span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MyPlugin</span> <span style="color:#66d9ef">extends</span> JavaPlugin <span style="color:#f92672">{</span>
+    
+    <span style="color:#a6e22e">@Override</span>
+    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">onEnable</span><span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+        <span style="color:#75715e">// MinePluginsLicenseCheck already validates on startup!
+</span><span style="color:#75715e"></span>        <span style="color:#75715e">// Your plugin will be disabled if invalid.
+</span><span style="color:#75715e"></span>        <span style="color:#75715e">// Just check if validation succeeded:
+</span><span style="color:#75715e"></span>        
+        LicenseService licenseService <span style="color:#f92672">=</span> getServer<span style="color:#f92672">()</span>
+            <span style="color:#f92672">.</span><span style="color:#a6e22e">getServicesManager</span><span style="color:#f92672">()</span>
+            <span style="color:#f92672">.</span><span style="color:#a6e22e">load</span><span style="color:#f92672">(</span>LicenseService<span style="color:#f92672">.</span><span style="color:#a6e22e">class</span><span style="color:#f92672">);</span>
+        
+        <span style="color:#66d9ef">if</span> <span style="color:#f92672">(</span>licenseService <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span><span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+            <span style="color:#75715e">// Optional: Get license info if needed
+</span><span style="color:#75715e"></span>            <span style="color:#75715e">// This won&#39;t trigger a new validation
+</span><span style="color:#75715e"></span>            getLogger<span style="color:#f92672">().</span><span style="color:#a6e22e">info</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;License system available&#34;</span><span style="color:#f92672">);</span>
+        <span style="color:#f92672">}</span>
+        
+        getLogger<span style="color:#f92672">().</span><span style="color:#a6e22e">info</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;MyPlugin enabled - license validated by MinePluginsLicenseCheck&#34;</span><span style="color:#f92672">);</span>
+    <span style="color:#f92672">}</span>
+<span style="color:#f92672">}</span>
+</code></pre></div><h3 id="option-2-create-your-own-client-for-library-users">Option 2: Create Your Own Client (For Library Users)</h3>
+<p>Create your own PanelLicenseClient when using the license-client library:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java"><span style="color:#f92672">import</span> com.mineplugins.license.remote.PanelLicenseClient<span style="color:#f92672">;</span>
+<span style="color:#f92672">import</span> com.mineplugins.license.api.LicenseService<span style="color:#f92672">;</span>
+<span style="color:#f92672">import</span> com.google.gson.Gson<span style="color:#f92672">;</span>
+
+<span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MyPlugin</span> <span style="color:#66d9ef">extends</span> JavaPlugin <span style="color:#f92672">{</span>
+    
+    <span style="color:#66d9ef">private</span> LicenseService licenseService<span style="color:#f92672">;</span>
+    
+    <span style="color:#a6e22e">@Override</span>
+    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">onEnable</span><span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+        String baseUrl <span style="color:#f92672">=</span> getEnvOrConfig<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;PAPER_LIC_PANEL_URL&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;panel-url&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;&#34;</span><span style="color:#f92672">);</span>
+        String apiToken <span style="color:#f92672">=</span> getEnvOrConfig<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;PAPER_LIC_API_TOKEN&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;api-token&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;&#34;</span><span style="color:#f92672">);</span>
+        String serverId <span style="color:#f92672">=</span> getConfig<span style="color:#f92672">().</span><span style="color:#a6e22e">getString</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;server-id&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;default&#34;</span><span style="color:#f92672">);</span>
+        
+        PanelLicenseClient client <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> PanelLicenseClient<span style="color:#f92672">(</span>
+            getLogger<span style="color:#f92672">()::</span>warning<span style="color:#f92672">,</span>
+            baseUrl<span style="color:#f92672">,</span>
+            <span style="color:#e6db74">&#34;Authorization&#34;</span><span style="color:#f92672">,</span>
+            <span style="color:#e6db74">&#34;Bearer &#34;</span> <span style="color:#f92672">+</span> apiToken<span style="color:#f92672">,</span>
+            serverId<span style="color:#f92672">,</span>
+            3000<span style="color:#f92672">,</span>
+            5000<span style="color:#f92672">,</span>
+            <span style="color:#e6db74">&#34;/api/validate&#34;</span>
+        <span style="color:#f92672">);</span>
+        
+        licenseService <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> LicenseService<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;default&#34;</span><span style="color:#f92672">,</span> client<span style="color:#f92672">);</span>
+        
+        <span style="color:#75715e">// Only validate here if you&#39;re using the library directly!
+</span><span style="color:#75715e"></span>        <span style="color:#75715e">// Don&#39;t use this if MinePluginsLicenseCheck is installed
+</span><span style="color:#75715e"></span>        validateLicense<span style="color:#f92672">();</span>
+    <span style="color:#f92672">}</span>
+    
+    <span style="color:#66d9ef">private</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">validateLicense</span><span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+        String licenseKey <span style="color:#f92672">=</span> getConfig<span style="color:#f92672">().</span><span style="color:#a6e22e">getString</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;license-key&#34;</span><span style="color:#f92672">);</span>
+        
+        Map<span style="color:#f92672">&lt;</span>String<span style="color:#f92672">,</span> Object<span style="color:#f92672">&gt;</span> serverData <span style="color:#f92672">=</span> Map<span style="color:#f92672">.</span><span style="color:#a6e22e">of</span><span style="color:#f92672">(</span>
+            <span style="color:#e6db74">&#34;version&#34;</span><span style="color:#f92672">,</span> getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getVersion</span><span style="color:#f92672">(),</span>
+            <span style="color:#e6db74">&#34;serverName&#34;</span><span style="color:#f92672">,</span> getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getMotd</span><span style="color:#f92672">(),</span>
+            <span style="color:#e6db74">&#34;minecraftVersion&#34;</span><span style="color:#f92672">,</span> getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getMinecraftVersion</span><span style="color:#f92672">(),</span>
+            <span style="color:#e6db74">&#34;onlineMode&#34;</span><span style="color:#f92672">,</span> getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getOnlineMode</span><span style="color:#f92672">(),</span>
+            <span style="color:#e6db74">&#34;maxPlayers&#34;</span><span style="color:#f92672">,</span> getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getMaxPlayers</span><span style="color:#f92672">(),</span>
+            <span style="color:#e6db74">&#34;onlinePlayers&#34;</span><span style="color:#f92672">,</span> getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getOnlinePlayers</span><span style="color:#f92672">().</span><span style="color:#a6e22e">size</span><span style="color:#f92672">()</span>
+        <span style="color:#f92672">);</span>
+        
+        licenseService<span style="color:#f92672">.</span><span style="color:#a6e22e">validateLicense</span><span style="color:#f92672">(</span>licenseKey<span style="color:#f92672">,</span> serverData<span style="color:#f92672">).</span><span style="color:#a6e22e">thenAccept</span><span style="color:#f92672">(</span>result <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">{</span>
+            <span style="color:#66d9ef">if</span> <span style="color:#f92672">(</span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">isValid</span><span style="color:#f92672">())</span> <span style="color:#f92672">{</span>
+                getLogger<span style="color:#f92672">().</span><span style="color:#a6e22e">info</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;License valid!&#34;</span><span style="color:#f92672">);</span>
+            <span style="color:#f92672">}</span> <span style="color:#66d9ef">else</span> <span style="color:#f92672">{</span>
+                getLogger<span style="color:#f92672">().</span><span style="color:#a6e22e">severe</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;License invalid!&#34;</span><span style="color:#f92672">);</span>
+                getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getPluginManager</span><span style="color:#f92672">().</span><span style="color:#a6e22e">disablePlugin</span><span style="color:#f92672">(</span><span style="color:#66d9ef">this</span><span style="color:#f92672">);</span>
+            <span style="color:#f92672">}</span>
+        <span style="color:#f92672">});</span>
+    <span style="color:#f92672">}</span>
+    
+    <span style="color:#66d9ef">private</span> String <span style="color:#a6e22e">getEnvOrConfig</span><span style="color:#f92672">(</span>String env<span style="color:#f92672">,</span> String config<span style="color:#f92672">,</span> String def<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+        String val <span style="color:#f92672">=</span> System<span style="color:#f92672">.</span><span style="color:#a6e22e">getenv</span><span style="color:#f92672">(</span>env<span style="color:#f92672">);</span>
+        <span style="color:#66d9ef">return</span> val <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span> <span style="color:#f92672">?</span> val<span style="color:#f92672">.</span><span style="color:#a6e22e">trim</span><span style="color:#f92672">()</span> <span style="color:#f92672">:</span> getConfig<span style="color:#f92672">().</span><span style="color:#a6e22e">getString</span><span style="color:#f92672">(</span>config<span style="color:#f92672">,</span> def<span style="color:#f92672">).</span><span style="color:#a6e22e">trim</span><span style="color:#f92672">();</span>
+    <span style="color:#f92672">}</span>
+<span style="color:#f92672">}</span>
+</code></pre></div><h2 id="when-to-use-which">When to Use Which?</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your plugin requires MinePluginsLicenseCheck</td>
+<td><strong>Nothing!</strong> It&rsquo;s already validated</td>
+</tr>
+<tr>
+<td>You want to validate a different license</td>
+<td>Option 1 (use existing service)</td>
+</tr>
+<tr>
+<td>You embed the license-client library</td>
+<td>Option 2 (create your own client)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="panellicenseclient">PanelLicenseClient</h2>
+<h3 id="constructor">Constructor</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java">PanelLicenseClient<span style="color:#f92672">(</span>
+    Consumer<span style="color:#f92672">&lt;</span>String<span style="color:#f92672">&gt;</span> logger<span style="color:#f92672">,</span>        <span style="color:#75715e">// Logger consumer
+</span><span style="color:#75715e"></span>    String baseUrl<span style="color:#f92672">,</span>                  <span style="color:#75715e">// Panel URL
+</span><span style="color:#75715e"></span>    String authHeaderName<span style="color:#f92672">,</span>           <span style="color:#75715e">// Header name (e.g., &#34;Authorization&#34;)
+</span><span style="color:#75715e"></span>    String authHeaderValue<span style="color:#f92672">,</span>          <span style="color:#75715e">// Header value (e.g., &#34;Bearer token&#34;)
+</span><span style="color:#75715e"></span>    String serverId<span style="color:#f92672">,</span>                 <span style="color:#75715e">// Server ID
+</span><span style="color:#75715e"></span>    <span style="color:#66d9ef">int</span> connectTimeout<span style="color:#f92672">,</span>              <span style="color:#75715e">// Connection timeout ms
+</span><span style="color:#75715e"></span>    <span style="color:#66d9ef">int</span> readTimeout<span style="color:#f92672">,</span>                <span style="color:#75715e">// Read timeout ms
+</span><span style="color:#75715e"></span>    String validateEndpoint          <span style="color:#75715e">// Validation endpoint
+</span><span style="color:#75715e"></span><span style="color:#f92672">)</span>
+</code></pre></div><h3 id="methods">Methods</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java">CompletableFuture<span style="color:#f92672">&lt;</span>PanelValidationResponse<span style="color:#f92672">&gt;</span> <span style="color:#a6e22e">validateLicense</span><span style="color:#f92672">(</span>
+    String licenseKey<span style="color:#f92672">,</span> 
+    Map<span style="color:#f92672">&lt;</span>String<span style="color:#f92672">,</span> Object<span style="color:#f92672">&gt;</span> serverData
+<span style="color:#f92672">)</span>
+</code></pre></div><h2 id="licensevalidationresult">LicenseValidationResult</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java"><span style="color:#75715e">// Check if valid
+</span><span style="color:#75715e"></span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">isValid</span><span style="color:#f92672">();</span>
+
+<span style="color:#75715e">// Get error code
+</span><span style="color:#75715e"></span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">getError</span><span style="color:#f92672">();</span>
+
+<span style="color:#75715e">// Get message
+</span><span style="color:#75715e"></span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">getMessage</span><span style="color:#f92672">();</span>
+
+<span style="color:#75715e">// Get hint
+</span><span style="color:#75715e"></span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">getHint</span><span style="color:#f92672">();</span>
+
+<span style="color:#75715e">// Get license info
+</span><span style="color:#75715e"></span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">getLicenseInfo</span><span style="color:#f92672">().</span><span style="color:#a6e22e">ifPresent</span><span style="color:#f92672">(</span>info <span style="color:#f92672">-&gt;</span> <span style="color:#f92672">{</span>
+    info<span style="color:#f92672">.</span><span style="color:#a6e22e">getProductName</span><span style="color:#f92672">();</span>
+    info<span style="color:#f92672">.</span><span style="color:#a6e22e">getStatus</span><span style="color:#f92672">();</span>
+    info<span style="color:#f92672">.</span><span style="color:#a6e22e">getExpiresAt</span><span style="color:#f92672">();</span>
+<span style="color:#f92672">});</span>
+</code></pre></div><h2 id="pomxml-dependency">pom.xml Dependency</h2>
+<p>Add to your pom.xml:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-xml" data-lang="xml"><span style="color:#f92672">&lt;dependency&gt;</span>
+    <span style="color:#f92672">&lt;groupId&gt;</span>com.mineplugins<span style="color:#f92672">&lt;/groupId&gt;</span>
+    <span style="color:#f92672">&lt;artifactId&gt;</span>license-lib<span style="color:#f92672">&lt;/artifactId&gt;</span>
+    <span style="color:#f92672">&lt;version&gt;</span>1.0.0<span style="color:#f92672">&lt;/version&gt;</span>
+<span style="color:#f92672">&lt;/dependency&gt;</span>
+</code></pre></div><p>Or use the check plugin directly as a dependency.</p>
+
+        </div>
+    </main>
+
+    
+    <footer class="border-t border-zinc-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500">
+            <p>© 2026 MinePlugins. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

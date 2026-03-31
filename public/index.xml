@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Welcome on My New Hugo Site</title>
+    <link>http://example.org/</link>
+    <description>Recent content in Welcome on My New Hugo Site</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language><atom:link href="http://example.org/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Activation Management</title>
+      <link>http://example.org/docs/activation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/activation/</guid>
+      <description>Activation Management Manage which servers can use your license from the panel dashboard.
+What is an Activation? An activation links a license to a specific server. Each license has a maxActivations limit.
+View Activations  Login to the panel Go to Licenses Select your license View Activations tab  Shows:
+ Server ID Server IP Server name Minecraft version First/Last seen Validation count Active status  Deactivate Server  Go to license activations Find the server Click Deactivate  This marks the server as inactive and frees up an activation slot.</description>
+    </item>
+    
+    <item>
+      <title>API Reference</title>
+      <link>http://example.org/docs/api/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/api/</guid>
+      <description>API Reference All API endpoints require Bearer authentication.
+Endpoints Validate License POST /api/validate Request:
+{ &amp;#34;license&amp;#34;: &amp;#34;MP-XXXX-XXXX-XXXX-XXXX&amp;#34;, &amp;#34;pluginId&amp;#34;: &amp;#34;my-plugin&amp;#34;, &amp;#34;serverId&amp;#34;: &amp;#34;survival-1&amp;#34;, &amp;#34;version&amp;#34;: &amp;#34;1.0.0&amp;#34;, &amp;#34;minecraftVersion&amp;#34;: &amp;#34;1.21&amp;#34;, &amp;#34;serverName&amp;#34;: &amp;#34;My Server&amp;#34;, &amp;#34;serverPort&amp;#34;: 25565, &amp;#34;motd&amp;#34;: &amp;#34;Server MOTD&amp;#34;, &amp;#34;onlineMode&amp;#34;: true, &amp;#34;maxPlayers&amp;#34;: 100, &amp;#34;onlinePlayers&amp;#34;: 50, &amp;#34;plugins&amp;#34;: [&amp;#34;PluginA&amp;#34;] } Success Response:
+{ &amp;#34;valid&amp;#34;: true, &amp;#34;result&amp;#34;: &amp;#34;VALID&amp;#34;, &amp;#34;productName&amp;#34;: &amp;#34;My Plugin&amp;#34;, &amp;#34;productSlug&amp;#34;: &amp;#34;my-plugin&amp;#34;, &amp;#34;expiresAt&amp;#34;: &amp;#34;2026-12-31T23:59:59.000Z&amp;#34;, &amp;#34;expiresIn&amp;#34;: 86400, &amp;#34;maxActivations&amp;#34;: 1, &amp;#34;currentActivations&amp;#34;: 1, &amp;#34;status&amp;#34;: &amp;#34;ACTIVE&amp;#34; } Heartbeat POST /api/heartbeat Request:
+{ &amp;#34;licenseKey&amp;#34;: &amp;#34;MP-XXXX-XXXX-XXXX-XXXX&amp;#34;, &amp;#34;serverId&amp;#34;: &amp;#34;survival-1&amp;#34;, &amp;#34;onlinePlayers&amp;#34;: 50, &amp;#34;maxPlayers&amp;#34;: 100, &amp;#34;tps&amp;#34;: 20.</description>
+    </item>
+    
+    <item>
+      <title>Configuration</title>
+      <link>http://example.org/docs/configuration/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/configuration/</guid>
+      <description>Configuration Configure the plugin via environment variables or config file.
+Environment Variables    Variable Required Description Example     MINEPLUGINS_PANEL_BASE_URL Yes Panel URL https://yourpanel.com   MINEPLUGINS_PANEL_API_TOKEN Yes API token pk_live_xxxxx   MINEPLUGINS_PANEL_SERVER_ID No Server ID survival-1   MINEPLUGINS_LICENSE_KEY Yes License key MP-XXXX-XXXX    config.yml plugins/MinePluginsLicenseCheck/config.yml:
+panel: enabled: true base-url: &amp;#34;https://yourpanel.com&amp;#34; api-token: &amp;#34;pk_live_xxxxx&amp;#34; server-id: &amp;#34;my-server&amp;#34; timeout-connect: 3000 timeout-request: 5000 license: key: &amp;#34;MP-XXXX-XXXX-XXXX-XXXX&amp;#34; Options panel.</description>
+    </item>
+    
+    <item>
+      <title>Heartbeat</title>
+      <link>http://example.org/docs/heartbeat/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/heartbeat/</guid>
+      <description>Heartbeat Send periodic heartbeats to keep your server activation active and track metrics.
+Overview The heartbeat system provides:
+ Keeps server activation active Updates server status in dashboard Tracks metrics (players, TPS, memory) Enables public server status display  Endpoint POST /api/heartbeat Headers    Header Required Value     Content-Type Yes application/json   Authorization Yes Bearer API_TOKEN    Request { &amp;#34;licenseKey&amp;#34;: &amp;#34;MP-XXXX-XXXX-XXXX-XXXX&amp;#34;, &amp;#34;serverId&amp;#34;: &amp;#34;survival-1&amp;#34;, &amp;#34;onlinePlayers&amp;#34;: 50, &amp;#34;maxPlayers&amp;#34;: 100, &amp;#34;tps&amp;#34;: 20.</description>
+    </item>
+    
+    <item>
+      <title>Installation</title>
+      <link>http://example.org/docs/installation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/installation/</guid>
+      <description>Installation Install the MinePlugins License Check plugin to validate plugin licenses on your Minecraft server.
+Choose ONE Option  ⚠️ Important: Don&amp;rsquo;t use both options! Choose the one that fits your needs.
+    Option Use Case     MinePluginsLicenseCheck You just need license validation, no coding   MinePluginsLicenseClient You&amp;rsquo;re building a plugin and want to embed the client    Option 1: MinePluginsLicenseCheck (Standalone) Use this if you just want to validate licenses without building your own client.</description>
+    </item>
+    
+    <item>
+      <title>License Validation</title>
+      <link>http://example.org/docs/validation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/validation/</guid>
+      <description>License Validation The plugin validates the license automatically when the server starts.
+Flow 1. Server starts → Plugin calls /api/validate 2. Panel checks: license exists, active, not expired 3. Hardware check: is hardware already linked? 4. Valid → Server runs normally 5. Invalid → Server shuts down Request Sent // MinePluginsLicenseCheck sends: { &amp;#34;license&amp;#34;: &amp;#34;MP-XXXX-XXXX-XXXX-XXXX&amp;#34;, &amp;#34;serverId&amp;#34;: &amp;#34;survival-1&amp;#34;, &amp;#34;version&amp;#34;: &amp;#34;Paper 1.21.4&amp;#34;, &amp;#34;serverName&amp;#34;: &amp;#34;Survival Server&amp;#34;, &amp;#34;minecraftVersion&amp;#34;: &amp;#34;1.21.4&amp;#34;, &amp;#34;onlineMode&amp;#34;: true, &amp;#34;maxPlayers&amp;#34;: 100, &amp;#34;onlinePlayers&amp;#34;: 50 } Fields    Field Description     license License key   serverId Unique server identifier   version Server version   serverName Server MOTD/name   minecraftVersion Minecraft version   onlineMode Online mode status   maxPlayers Max players   onlinePlayers Current players    Hardware Binding Each license is tied to the first server&amp;rsquo;s hardware.</description>
+    </item>
+    
+    <item>
+      <title>Plugin Integration</title>
+      <link>http://example.org/docs/plugin-integration/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>http://example.org/docs/plugin-integration/</guid>
+      <description>Plugin Integration Integrate MinePlugins License Check into your plugin for automatic license validation.
+Overview MinePluginsLicenseCheck is a standalone plugin that:
+ Validates license on server startup Registers a LicenseService for other plugins to use  Using with MinePluginsLicenseCheck If you&amp;rsquo;re using a plugin that requires MinePluginsLicenseCheck:
+ Install MinePluginsLicenseCheck in your plugins folder Configure the license key and API token Your plugin will be validated automatically  For Plugin Developers If you&amp;rsquo;re creating a plugin and want to use MinePlugins:</description>
+    </item>
+    
+  </channel>
+</rss>

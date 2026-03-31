@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://example.org/docs/activation/</loc>
+  </url><url>
+    <loc>http://example.org/docs/api/</loc>
+  </url><url>
+    <loc>http://example.org/categories/</loc>
+  </url><url>
+    <loc>http://example.org/docs/configuration/</loc>
+  </url><url>
+    <loc>http://example.org/docs/</loc>
+  </url><url>
+    <loc>http://example.org/docs/heartbeat/</loc>
+  </url><url>
+    <loc>http://example.org/docs/installation/</loc>
+  </url><url>
+    <loc>http://example.org/docs/validation/</loc>
+  </url><url>
+    <loc>http://example.org/docs/plugin-integration/</loc>
+  </url><url>
+    <loc>http://example.org/tags/</loc>
+  </url><url>
+    <loc>http://example.org/</loc>
+  </url>
+</urlset>

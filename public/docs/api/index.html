@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Reference - My New Hugo Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        emerald: {
+                            400: '#10b981',
+                            500: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #09090b; 
+            color: #fafafa; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        pre { background: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { background: #111; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #27272a; padding: 10px; text-align: left; }
+        th { background: #111; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    
+    <header class="border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
+                ⛏️ MinePlugins
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/docs/installation/" class="text-zinc-400 hover:text-white transition">Installation</a>
+                <a href="/docs/configuration/" class="text-zinc-400 hover:text-white transition">Configuration</a>
+                <a href="/docs/validation/" class="text-zinc-400 hover:text-white transition">Validation</a>
+                <a href="/docs/plugin-integration/" class="text-zinc-400 hover:text-white transition">Integration</a>
+                <a href="/docs/api/" class="text-zinc-400 hover:text-white transition">API</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <main class="flex-1">
+        <div class="max-w-4xl mx-auto px-6 py-12">
+            <a href="/" class="text-emerald-400 hover:text-emerald-300 transition mb-6 inline-block">← Back to Home</a>
+            <h1 id="api-reference">API Reference</h1>
+<p>All API endpoints require Bearer authentication.</p>
+<h2 id="endpoints">Endpoints</h2>
+<h3 id="validate-license">Validate License</h3>
+<pre tabindex="0"><code>POST /api/validate
+</code></pre><p>Request:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;license&#34;</span>: <span style="color:#e6db74">&#34;MP-XXXX-XXXX-XXXX-XXXX&#34;</span>,
+  <span style="color:#f92672">&#34;pluginId&#34;</span>: <span style="color:#e6db74">&#34;my-plugin&#34;</span>,
+  <span style="color:#f92672">&#34;serverId&#34;</span>: <span style="color:#e6db74">&#34;survival-1&#34;</span>,
+  <span style="color:#f92672">&#34;version&#34;</span>: <span style="color:#e6db74">&#34;1.0.0&#34;</span>,
+  <span style="color:#f92672">&#34;minecraftVersion&#34;</span>: <span style="color:#e6db74">&#34;1.21&#34;</span>,
+  <span style="color:#f92672">&#34;serverName&#34;</span>: <span style="color:#e6db74">&#34;My Server&#34;</span>,
+  <span style="color:#f92672">&#34;serverPort&#34;</span>: <span style="color:#ae81ff">25565</span>,
+  <span style="color:#f92672">&#34;motd&#34;</span>: <span style="color:#e6db74">&#34;Server MOTD&#34;</span>,
+  <span style="color:#f92672">&#34;onlineMode&#34;</span>: <span style="color:#66d9ef">true</span>,
+  <span style="color:#f92672">&#34;maxPlayers&#34;</span>: <span style="color:#ae81ff">100</span>,
+  <span style="color:#f92672">&#34;onlinePlayers&#34;</span>: <span style="color:#ae81ff">50</span>,
+  <span style="color:#f92672">&#34;plugins&#34;</span>: [<span style="color:#e6db74">&#34;PluginA&#34;</span>]
+}
+</code></pre></div><p>Success Response:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;valid&#34;</span>: <span style="color:#66d9ef">true</span>,
+  <span style="color:#f92672">&#34;result&#34;</span>: <span style="color:#e6db74">&#34;VALID&#34;</span>,
+  <span style="color:#f92672">&#34;productName&#34;</span>: <span style="color:#e6db74">&#34;My Plugin&#34;</span>,
+  <span style="color:#f92672">&#34;productSlug&#34;</span>: <span style="color:#e6db74">&#34;my-plugin&#34;</span>,
+  <span style="color:#f92672">&#34;expiresAt&#34;</span>: <span style="color:#e6db74">&#34;2026-12-31T23:59:59.000Z&#34;</span>,
+  <span style="color:#f92672">&#34;expiresIn&#34;</span>: <span style="color:#ae81ff">86400</span>,
+  <span style="color:#f92672">&#34;maxActivations&#34;</span>: <span style="color:#ae81ff">1</span>,
+  <span style="color:#f92672">&#34;currentActivations&#34;</span>: <span style="color:#ae81ff">1</span>,
+  <span style="color:#f92672">&#34;status&#34;</span>: <span style="color:#e6db74">&#34;ACTIVE&#34;</span>
+}
+</code></pre></div><h3 id="heartbeat">Heartbeat</h3>
+<pre tabindex="0"><code>POST /api/heartbeat
+</code></pre><p>Request:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;licenseKey&#34;</span>: <span style="color:#e6db74">&#34;MP-XXXX-XXXX-XXXX-XXXX&#34;</span>,
+  <span style="color:#f92672">&#34;serverId&#34;</span>: <span style="color:#e6db74">&#34;survival-1&#34;</span>,
+  <span style="color:#f92672">&#34;onlinePlayers&#34;</span>: <span style="color:#ae81ff">50</span>,
+  <span style="color:#f92672">&#34;maxPlayers&#34;</span>: <span style="color:#ae81ff">100</span>,
+  <span style="color:#f92672">&#34;tps&#34;</span>: <span style="color:#ae81ff">20.0</span>,
+  <span style="color:#f92672">&#34;memoryUsage&#34;</span>: <span style="color:#ae81ff">4096</span>,
+  <span style="color:#f92672">&#34;motd&#34;</span>: <span style="color:#e6db74">&#34;Server MOTD&#34;</span>
+}
+</code></pre></div><p>Response:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;success&#34;</span>: <span style="color:#66d9ef">true</span>,
+  <span style="color:#f92672">&#34;message&#34;</span>: <span style="color:#e6db74">&#34;Heartbeat received successfully&#34;</span>,
+  <span style="color:#f92672">&#34;lastSeen&#34;</span>: <span style="color:#e6db74">&#34;2026-03-31T12:00:00.000Z&#34;</span>
+}
+</code></pre></div><h3 id="get-licenses">Get Licenses</h3>
+<pre tabindex="0"><code>GET /api/licenses
+</code></pre><p>Response:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;licenses&#34;</span>: [
+    {
+      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;lic_xxxxx&#34;</span>,
+      <span style="color:#f92672">&#34;licenseKey&#34;</span>: <span style="color:#e6db74">&#34;MP-XXXX&#34;</span>,
+      <span style="color:#f92672">&#34;status&#34;</span>: <span style="color:#e6db74">&#34;ACTIVE&#34;</span>,
+      <span style="color:#f92672">&#34;product&#34;</span>: { <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;My Plugin&#34;</span> },
+      <span style="color:#f92672">&#34;maxActivations&#34;</span>: <span style="color:#ae81ff">1</span>,
+      <span style="color:#f92672">&#34;expiresAt&#34;</span>: <span style="color:#e6db74">&#34;2026-12-31T23:59:59.000Z&#34;</span>
+    }
+  ]
+}
+</code></pre></div><h3 id="get-license-details">Get License Details</h3>
+<pre tabindex="0"><code>GET /api/licenses/{id}
+</code></pre><h3 id="deactivate-server">Deactivate Server</h3>
+<pre tabindex="0"><code>POST /api/licenses/{id}/deactivate
+</code></pre><p>Request:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;serverId&#34;</span>: <span style="color:#e6db74">&#34;server-identifier&#34;</span>
+}
+</code></pre></div><h3 id="reactivate-server">Reactivate Server</h3>
+<pre tabindex="0"><code>POST /api/licenses/{id}/activate
+</code></pre><h3 id="public-servers">Public Servers</h3>
+<pre tabindex="0"><code>GET /api/public/servers
+</code></pre><p>Response:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-json" data-lang="json">{
+  <span style="color:#f92672">&#34;servers&#34;</span>: [
+    {
+      <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;srv_xxxxx&#34;</span>,
+      <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;Survival&#34;</span>,
+      <span style="color:#f92672">&#34;ip&#34;</span>: <span style="color:#e6db74">&#34;play.example.com&#34;</span>,
+      <span style="color:#f92672">&#34;port&#34;</span>: <span style="color:#ae81ff">25565</span>,
+      <span style="color:#f92672">&#34;isOnline&#34;</span>: <span style="color:#66d9ef">true</span>,
+      <span style="color:#f92672">&#34;players&#34;</span>: { <span style="color:#f92672">&#34;online&#34;</span>: <span style="color:#ae81ff">50</span>, <span style="color:#f92672">&#34;max&#34;</span>: <span style="color:#ae81ff">100</span> },
+      <span style="color:#f92672">&#34;version&#34;</span>: <span style="color:#e6db74">&#34;1.21&#34;</span>,
+      <span style="color:#f92672">&#34;motd&#34;</span>: <span style="color:#e6db74">&#34;Welcome!&#34;</span>
+    }
+  ]
+}
+</code></pre></div><h2 id="error-codes">Error Codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNAUTHORIZED</code></td>
+<td>401</td>
+<td>Invalid API key</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>404</td>
+<td>License not found</td>
+</tr>
+<tr>
+<td><code>EXPIRED</code></td>
+<td>410</td>
+<td>License expired</td>
+</tr>
+<tr>
+<td><code>REVOKED</code></td>
+<td>403</td>
+<td>License revoked</td>
+</tr>
+<tr>
+<td><code>MAX_ACTIVATIONS</code></td>
+<td>403</td>
+<td>Max activations reached</td>
+</tr>
+<tr>
+<td><code>HARDWARE_LINKED</code></td>
+<td>403</td>
+<td>Linked to different hardware</td>
+</tr>
+</tbody>
+</table>
+
+        </div>
+    </main>
+
+    
+    <footer class="border-t border-zinc-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500">
+            <p>© 2026 MinePlugins. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

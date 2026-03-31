@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Installation - My New Hugo Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b',
+                        foreground: '#fafafa',
+                        emerald: {
+                            400: '#10b981',
+                            500: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #09090b; 
+            color: #fafafa; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        pre { background: #111; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        code { background: #111; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #27272a; padding: 10px; text-align: left; }
+        th { background: #111; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    
+    <header class="border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="text-xl font-bold text-white flex items-center gap-2">
+                ⛏️ MinePlugins
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/docs/installation/" class="text-zinc-400 hover:text-white transition">Installation</a>
+                <a href="/docs/configuration/" class="text-zinc-400 hover:text-white transition">Configuration</a>
+                <a href="/docs/validation/" class="text-zinc-400 hover:text-white transition">Validation</a>
+                <a href="/docs/plugin-integration/" class="text-zinc-400 hover:text-white transition">Integration</a>
+                <a href="/docs/api/" class="text-zinc-400 hover:text-white transition">API</a>
+            </div>
+        </nav>
+    </header>
+
+    
+    <main class="flex-1">
+        <div class="max-w-4xl mx-auto px-6 py-12">
+            <a href="/" class="text-emerald-400 hover:text-emerald-300 transition mb-6 inline-block">← Back to Home</a>
+            <h1 id="installation">Installation</h1>
+<p>Install the MinePlugins License Check plugin to validate plugin licenses on your Minecraft server.</p>
+<h2 id="choose-one-option">Choose ONE Option</h2>
+<blockquote>
+<p>⚠️ <strong>Important:</strong> Don&rsquo;t use both options! Choose the one that fits your needs.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MinePluginsLicenseCheck</strong></td>
+<td>You just need license validation, no coding</td>
+</tr>
+<tr>
+<td><strong>MinePluginsLicenseClient</strong></td>
+<td>You&rsquo;re building a plugin and want to embed the client</td>
+</tr>
+</tbody>
+</table>
+<h2 id="option-1-minepluginslicensecheck-standalone">Option 1: MinePluginsLicenseCheck (Standalone)</h2>
+<p>Use this if you just want to validate licenses without building your own client. Other plugins can use the service via Bukkit Services Manager.</p>
+<h3 id="installation-1">Installation</h3>
+<ol>
+<li>Download <code>MinePluginsLicenseCheck-x.x.x.jar</code> from the panel</li>
+<li>Place in <code>plugins/</code> folder</li>
+<li>Restart server</li>
+<li>Configure license key and API token</li>
+</ol>
+<h3 id="configuration">Configuration</h3>
+<p>Primary configuration via <strong>environment variables</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MINEPLUGINS_PANEL_BASE_URL</code></td>
+<td>Yes</td>
+<td>Panel URL</td>
+</tr>
+<tr>
+<td><code>MINEPLUGINS_PANEL_API_TOKEN</code></td>
+<td>Yes</td>
+<td>API token</td>
+</tr>
+<tr>
+<td><code>MINEPLUGINS_PANEL_SERVER_ID</code></td>
+<td>No</td>
+<td>Server ID (default: &ldquo;default&rdquo;)</td>
+</tr>
+<tr>
+<td><code>MINEPLUGINS_LICENSE_KEY</code></td>
+<td>Yes</td>
+<td>License key</td>
+</tr>
+</tbody>
+</table>
+<p>Or via config.yml:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-yaml" data-lang="yaml"><span style="color:#f92672">panel</span>:
+  <span style="color:#f92672">enabled</span>: <span style="color:#66d9ef">true</span>
+  <span style="color:#f92672">base-url</span>: <span style="color:#e6db74">&#34;https://yourpanel.com&#34;</span>
+  <span style="color:#f92672">api-token</span>: <span style="color:#e6db74">&#34;pk_live_xxxxx&#34;</span>
+  <span style="color:#f92672">server-id</span>: <span style="color:#e6db74">&#34;survival-1&#34;</span>
+  <span style="color:#f92672">timeout-connect</span>: <span style="color:#ae81ff">3000</span>
+  <span style="color:#f92672">timeout-request</span>: <span style="color:#ae81ff">5000</span>
+
+<span style="color:#f92672">license</span>:
+  <span style="color:#f92672">key</span>: <span style="color:#e6db74">&#34;MP-XXXX-XXXX-XXXX-XXXX&#34;</span>
+</code></pre></div><p>Environment variables take precedence over config.yml.</p>
+<h3 id="starting-the-server">Starting the Server</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">export MINEPLUGINS_PANEL_BASE_URL<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;https://yourpanel.com&#34;</span>
+export MINEPLUGINS_PANEL_API_TOKEN<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;your-token&#34;</span>
+export MINEPLUGINS_LICENSE_KEY<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;MP-XXXX-XXXX-XXXX-XXXX&#34;</span>
+export MINEPLUGINS_PANEL_SERVER_ID<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;server-1&#34;</span>
+
+java -jar paper.jar
+</code></pre></div><h3 id="console-output">Console Output</h3>
+<p>Success:</p>
+<pre tabindex="0"><code>[MinePluginsLicenseCheck] Validating license...
+[MinePluginsLicenseCheck] ✓ License is valid!
+[MinePluginsLicenseCheck]   Product: My Plugin
+[MinePluginsLicenseCheck]   Status: ACTIVE
+[MinePluginsLicenseCheck]   Expires: 2026-12-31
+</code></pre><p>Failed:</p>
+<pre tabindex="0"><code>[MinePluginsLicenseCheck] Validating license...
+[MinePluginsLicenseCheck] ✗ License validation failed!
+[MinePluginsLicenseCheck]   Error: NOT_FOUND
+[MinePluginsLicenseCheck]   Hint: Please check your license key and try again.
+</code></pre><h2 id="installation-option-2-license-client-library">Installation (Option 2: License Client Library)</h2>
+<p>Add as dependency in your <code>pom.xml</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-xml" data-lang="xml"><span style="color:#f92672">&lt;dependency&gt;</span>
+    <span style="color:#f92672">&lt;groupId&gt;</span>com.mineplugins<span style="color:#f92672">&lt;/groupId&gt;</span>
+    <span style="color:#f92672">&lt;artifactId&gt;</span>license-client<span style="color:#f92672">&lt;/artifactId&gt;</span>
+    <span style="color:#f92672">&lt;version&gt;</span>1.0.0<span style="color:#f92672">&lt;/version&gt;</span>
+<span style="color:#f92672">&lt;/dependency&gt;</span>
+</code></pre></div><h3 id="configuration-1">Configuration</h3>
+<p>Uses <code>PAPER_LIC_*</code> environment variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Config Option</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PAPER_LIC_PANEL_URL</code></td>
+<td>panel-url</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>PAPER_LIC_API_TOKEN</code></td>
+<td>api-token</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>PAPER_LIC_SERVER_ID</code></td>
+<td>server-id</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Or via config.yml:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-yaml" data-lang="yaml"><span style="color:#f92672">panel-url</span>: <span style="color:#e6db74">&#34;https://yourpanel.com&#34;</span>
+<span style="color:#f92672">api-token</span>: <span style="color:#e6db74">&#34;pk_live_xxxxx&#34;</span>
+<span style="color:#f92672">server-id</span>: <span style="color:#e6db74">&#34;my-server&#34;</span>
+<span style="color:#f92672">license-key</span>: <span style="color:#e6db74">&#34;MP-XXXX-XXXX-XXXX-XXXX&#34;</span>
+</code></pre></div><h3 id="code-example">Code Example</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-java" data-lang="java"><span style="color:#f92672">import</span> com.mineplugins.license.LicenseClientService<span style="color:#f92672">;</span>
+<span style="color:#f92672">import</span> com.google.gson.Gson<span style="color:#f92672">;</span>
+
+<span style="color:#66d9ef">public</span> <span style="color:#66d9ef">class</span> <span style="color:#a6e22e">MyPlugin</span> <span style="color:#66d9ef">extends</span> JavaPlugin <span style="color:#f92672">{</span>
+    
+    <span style="color:#66d9ef">private</span> LicenseClientService licenseService<span style="color:#f92672">;</span>
+    
+    <span style="color:#a6e22e">@Override</span>
+    <span style="color:#66d9ef">public</span> <span style="color:#66d9ef">void</span> <span style="color:#a6e22e">onEnable</span><span style="color:#f92672">()</span> <span style="color:#f92672">{</span>
+        String panelUrl <span style="color:#f92672">=</span> getEnvOrConfig<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;PAPER_LIC_PANEL_URL&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;panel-url&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;&#34;</span><span style="color:#f92672">);</span>
+        String apiToken <span style="color:#f92672">=</span> getEnvOrConfig<span style="color:#f92672">(</span><span style="color:#e6db74">&#34;PAPER_LIC_API_TOKEN&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;api-token&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;&#34;</span><span style="color:#f92672">);</span>
+        String serverId <span style="color:#f92672">=</span> getConfig<span style="color:#f92672">().</span><span style="color:#a6e22e">getString</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;server-id&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;default&#34;</span><span style="color:#f92672">);</span>
+        String licenseKey <span style="color:#f92672">=</span> getConfig<span style="color:#f92672">().</span><span style="color:#a6e22e">getString</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;license-key&#34;</span><span style="color:#f92672">,</span> <span style="color:#e6db74">&#34;&#34;</span><span style="color:#f92672">).</span><span style="color:#a6e22e">trim</span><span style="color:#f92672">();</span>
+        
+        licenseService <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> LicenseClientService<span style="color:#f92672">(</span>
+            <span style="color:#66d9ef">this</span><span style="color:#f92672">,</span> <span style="color:#66d9ef">new</span> Gson<span style="color:#f92672">(),</span> panelUrl<span style="color:#f92672">,</span> apiToken<span style="color:#f92672">,</span> serverId<span style="color:#f92672">,</span> licenseKey
+        <span style="color:#f92672">);</span>
+        
+        <span style="color:#75715e">// Validate
+</span><span style="color:#75715e"></span>        ValidationResult result <span style="color:#f92672">=</span> licenseService<span style="color:#f92672">.</span><span style="color:#a6e22e">validate</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;my-plugin&#34;</span><span style="color:#f92672">);</span>
+        <span style="color:#66d9ef">if</span> <span style="color:#f92672">(</span>result<span style="color:#f92672">.</span><span style="color:#a6e22e">isValid</span><span style="color:#f92672">())</span> <span style="color:#f92672">{</span>
+            getLogger<span style="color:#f92672">().</span><span style="color:#a6e22e">info</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;License valid!&#34;</span><span style="color:#f92672">);</span>
+        <span style="color:#f92672">}</span> <span style="color:#66d9ef">else</span> <span style="color:#f92672">{</span>
+            getLogger<span style="color:#f92672">().</span><span style="color:#a6e22e">severe</span><span style="color:#f92672">(</span><span style="color:#e6db74">&#34;License invalid: &#34;</span> <span style="color:#f92672">+</span> result<span style="color:#f92672">.</span><span style="color:#a6e22e">getError</span><span style="color:#f92672">());</span>
+            getServer<span style="color:#f92672">().</span><span style="color:#a6e22e">getPluginManager</span><span style="color:#f92672">().</span><span style="color:#a6e22e">disablePlugin</span><span style="color:#f92672">(</span><span style="color:#66d9ef">this</span><span style="color:#f92672">);</span>
+        <span style="color:#f92672">}</span>
+    <span style="color:#f92672">}</span>
+    
+    <span style="color:#66d9ef">private</span> String <span style="color:#a6e22e">getEnvOrConfig</span><span style="color:#f92672">(</span>String env<span style="color:#f92672">,</span> String config<span style="color:#f92672">,</span> String def<span style="color:#f92672">)</span> <span style="color:#f92672">{</span>
+        String val <span style="color:#f92672">=</span> System<span style="color:#f92672">.</span><span style="color:#a6e22e">getenv</span><span style="color:#f92672">(</span>env<span style="color:#f92672">);</span>
+        <span style="color:#66d9ef">return</span> val <span style="color:#f92672">!=</span> <span style="color:#66d9ef">null</span> <span style="color:#f92672">?</span> val<span style="color:#f92672">.</span><span style="color:#a6e22e">trim</span><span style="color:#f92672">()</span> <span style="color:#f92672">:</span> getConfig<span style="color:#f92672">().</span><span style="color:#a6e22e">getString</span><span style="color:#f92672">(</span>config<span style="color:#f92672">,</span> def<span style="color:#f92672">).</span><span style="color:#a6e22e">trim</span><span style="color:#f92672">();</span>
+    <span style="color:#f92672">}</span>
+<span style="color:#f92672">}</span>
+</code></pre></div><h2 id="disable-validation-development">Disable Validation (Development)</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-yaml" data-lang="yaml"><span style="color:#f92672">panel</span>:
+  <span style="color:#f92672">enabled</span>: <span style="color:#66d9ef">false</span>
+</code></pre></div><h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="missing-configuration">Missing Configuration</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-text" data-lang="text">License key not configured! Set license.key in config or MINEPLUGINS_LICENSE_KEY env.
+API token not configured. Set panel.api-token in config or MINEPLUGINS_PANEL_API_TOKEN env.
+Base URL not configured. Set panel.base-url in config or MINEPLUGINS_PANEL_BASE_URL env.
+</code></pre></div><h3 id="connection-failed">Connection Failed</h3>
+<p>Check:</p>
+<ul>
+<li>Panel URL is correct</li>
+<li>Internet access</li>
+<li>Firewall rules</li>
+</ul>
+
+        </div>
+    </main>
+
+    
+    <footer class="border-t border-zinc-800 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500">
+            <p>© 2026 MinePlugins. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
